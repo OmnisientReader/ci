@@ -10,7 +10,7 @@ def build_database_url_from_env(env: dict[str, str] | None = None) -> str:
     Priority:
     1. DATABASE_URL if explicitly provided.
     2. PostgreSQL URL assembled from DB_* variables when DB_HOST exists.
-    3. Local SQLite fallback for easy запуск без Docker.
+    3. Local SQLite fallback for easy run without Docker.
     """
     env = env or os.environ
 
