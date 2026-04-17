@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-card">
+    <p class="overline">CRUD-форма</p>
+    <h1>{{ page_title }}</h1>
+
+    <form action="{{ action_url }}" method="post" class="task-form">
+        <label>
+            <span>Название</span>
+            <input type="text" name="title" required maxlength="120" value="{{ task.title if task else '' }}">
+        </label>
+
+        <label>
+            <span>Описание</span>
+            <textarea name="description" rows="6" placeholder="Например: подготовить демо для ЛР">{{ task.description if task else '' }}</textarea>
+        </label>
+
+        <label class="checkbox-row">
+            <input type="checkbox" name="is_done" {% if task and task.is_done %}checked{% endif %}>
+            <span>Отметить задачу как выполненную</span>
+        </label>
+
+        <div class="actions">
+            <button class="button" type="submit">{{ submit_label }}</button>
+            <a class="button secondary" href="/">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

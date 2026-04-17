@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="overline">ЛР1 • CRUD + ORM</p>
+        <h1>Учебный трекер задач</h1>
+        <p class="muted bigger">Приложение на FastAPI с SQLAlchemy ORM, минимальным GUI и полным CRUD.</p>
+    </div>
+    <a class="button" href="/tasks/new">Новая задача</a>
+</section>
+
+{% if tasks %}
+<div class="cards">
+    {% for task in tasks %}
+    <article class="card">
+        <div class="card-head">
+            <div>
+                <h2>{{ task.title }}</h2>
+                <p class="muted">Создано: {{ task.created_at.strftime("%d.%m.%Y %H:%M") }}</p>
+            </div>
+            <span class="badge {{ 'done' if task.is_done else 'todo' }}">
+                {{ "Выполнена" if task.is_done else "В работе" }}
+            </span>
+        </div>
+
+        <p class="description">{{ task.description or "Без описания" }}</p>
+
+        <div class="actions">
+            <a class="button secondary" href="/tasks/{{ task.id }}/edit">Редактировать</a>
+            <form action="/tasks/{{ task.id }}/delete" method="post" onsubmit="return confirm('Удалить задачу?');">
+                <button class="button danger" type="submit">Удалить</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<section class="empty-state">
+    <h2>Пока задач нет</h2>
+    <p class="muted">Создай первую запись и покажи CRUD-операции на защите.</p>
+    <a class="button" href="/tasks/new">Создать задачу</a>
+</section>
+{% endif %}
+{% endblock %}
